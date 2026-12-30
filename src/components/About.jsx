@@ -8,7 +8,7 @@ const FOCUS_AREAS = [
   'Django & DRF',
   'Database modeling',
   'Authentication',
-  'Docker & Redis',
+  'Automated testing',
 ]
 
 export default function About() {

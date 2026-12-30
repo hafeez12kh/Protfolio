@@ -1,16 +1,12 @@
-// All content below is sourced directly from information provided by Hafeez KH.
-
 export const profile = {
   name: 'Hafeez KH',
-  role: 'Software Developer',
-  tagline: 'Software Developer | Python & Django',
+  role: 'Python Full-Stack Developer',
+  tagline: 'Python Full-Stack Developer | Django & REST APIs',
   heroSupport:
-    'Building reliable REST APIs, database-driven applications, and production-ready systems.',
+    'Building REST APIs and database-driven web applications with Python, Django and PostgreSQL.',
   status: 'Available for software development opportunities',
-  summary:
-    'Software Developer (fresher) with internship and live-project experience building web applications and RESTful APIs using Python, Django, Django REST Framework and Flask. Hands-on with JWT authentication, role-based authorization, Razorpay payment integration, PostgreSQL, MySQL, Docker, Postman and Git. MCA graduate seeking a Software Developer role in a product engineering team.',
   about:
-    "I'm a software developer with an MCA background, focused on designing reliable APIs, authentication systems, and database-driven applications. I enjoy working through the details that make a system predictable in production — clean data models, sensible permissions, and services that hold up under real usage. My day-to-day toolkit centers on Python and Django, backed by PostgreSQL, Docker, and Redis, and I'm continually working to deepen that foundation.",
+    "I'm a Python developer with an MCA, currently working as a Python Full-Stack Development Intern at Accetraa Technologies. At Iqraamark I built 13 REST API endpoints, backed by 68 automated tests, for an e-commerce backend: authentication, products, users and addresses. I enjoy the details that make a system predictable, such as clean data models, sensible permissions and well-tested endpoints. On the front end I'm growing my JavaScript and React skills, and I built this site with them.",
   email: 'hafeez12kh@gmail.com',
   phone: '+91 9400182500',
   location: 'Kerala, India',
@@ -24,87 +20,66 @@ export const skillGroups = [
   {
     id: 'languages',
     label: 'Languages',
-    skills: ['Python', 'Java', 'C', 'SQL'],
+    skills: ['Python', 'SQL', 'JavaScript', 'C'],
   },
   {
     id: 'backend',
     label: 'Backend',
-    skills: ['Django', 'Django REST Framework', 'Flask', 'Django ORM', 'SQLAlchemy'],
-  },
-  {
-    id: 'apis-security',
-    label: 'APIs and Security',
-    skills: [
-      'RESTful APIs',
-      'JWT (SimpleJWT)',
-      'Role-Based Authorization',
-      'Razorpay payment integration',
-      'Webhooks',
-      'Postman',
-    ],
-  },
-  {
-    id: 'databases',
-    label: 'Databases',
-    skills: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis'],
-  },
-  {
-    id: 'tools',
-    label: 'Tools',
-    skills: ['Docker', 'Git', 'GitHub'],
+    skills: ['Django', 'Django REST Framework', 'Flask', 'RESTful APIs', 'API Integration'],
   },
   {
     id: 'frontend',
     label: 'Frontend',
-    skills: ['HTML5', 'CSS3', 'Bootstrap (basic)'],
+    skills: ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'React.js (working knowledge)'],
   },
   {
-    id: 'concepts',
-    label: 'Concepts',
-    skills: ['OOP', 'MVT architecture', 'Code review'],
+    id: 'databases',
+    label: 'Databases and ORM',
+    skills: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Django ORM', 'SQLAlchemy'],
+  },
+  {
+    id: 'security',
+    label: 'Authentication and Security',
+    skills: ['JWT (SimpleJWT)', 'Role-Based Access Control', 'API Permissions', 'Password Hashing'],
+  },
+  {
+    id: 'testing-tools',
+    label: 'Testing and Tools',
+    skills: ['pytest', 'Unit Testing', 'Postman', 'Docker', 'Git', 'GitHub'],
   },
 ]
 
+// Set githubUrl or demoUrl to null to hide that button on the project card.
 export const projects = [
   {
     id: 'iqraamart',
     name: 'IqraaMart',
     subtitle: 'E-commerce Backend API',
     description:
-      'RESTful e-commerce backend with JWT authentication, product and category management with search, filtering and pagination, address management, and Razorpay payment order creation, signature verification and webhook handling.',
+      'Team-built e-commerce backend. I built the users, authentication, shop and address modules: 13 REST API endpoints backed by 68 automated tests.',
     features: [
-      'Designed a modular API (users, authentication, shop, address, payments) using DRF serializers, permission checks and Django ORM on PostgreSQL.',
-      'Implemented JWT authentication (SimpleJWT) with access and refresh tokens, a custom user model and an authenticated profile API.',
-      'Built product, category and address APIs with search, filtering, pagination and ordering, including address CRUD with default address support.',
-      'Integrated Razorpay order creation, payment signature verification and webhook signature validation; tested with Postman; used Docker, Redis and Git.',
+      'Implemented JWT authentication (SimpleJWT) with access and refresh tokens and a custom user model.',
+      'Built product, category and address APIs with search, filtering, pagination and sorting.',
+      'Wrote 68 automated tests with pytest and validated endpoints with Postman.',
+      'Worked in a shared Git repository with feature branches and pull requests, using a Docker-based development setup.',
     ],
-    tech: [
-      'Python',
-      'Django',
-      'Django REST Framework',
-      'PostgreSQL',
-      'JWT',
-      'Razorpay',
-      'Docker',
-      'Redis',
-      'Postman',
-    ],
+    tech: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'pytest', 'Docker'],
     githubUrl: 'https://github.com/hafeez12kh/iqraamart-ecommerce-backend',
     demoUrl: null,
   },
   {
     id: 'attendx',
     name: 'AttendX',
-    subtitle: 'AI-Based Attendance Management System',
+    subtitle: 'Smart Attendance System',
     description:
-      'Role-based attendance system for HOD, teachers and students. Teachers create sessions and students mark attendance by scanning dynamically generated QR codes. Wi-Fi subnet, IP and device checks reduce proxy attendance, and a rule-based AI module flags suspicious attendance patterns and low-attendance students.',
+      'Role-based attendance system for department heads, teachers and students. Teachers create sessions and students mark attendance by scanning dynamically generated QR codes.',
     features: [
-      'Built a role-based attendance system for HOD, teachers and students; teachers create sessions and students mark attendance by scanning dynamically generated QR codes.',
-      'Added verification to prevent proxy attendance using Wi-Fi subnet restrictions, IP tracking and device information checks.',
-      'Implemented a rule-based AI module that flags suspicious attendance patterns and students with low attendance; designed MySQL models with SQLAlchemy and added CSV import for student data.',
+      'Prevented proxy attendance using Wi-Fi subnet restrictions, IP tracking and device checks.',
+      'Built rule-based analytics that flag suspicious and low attendance.',
+      'Designed MySQL models with SQLAlchemy and added CSV import for bulk student data.',
     ],
     tech: ['Python', 'Flask', 'MySQL', 'SQLAlchemy', 'HTML', 'CSS'],
-    githubUrl: 'https://github.com/hafeez12kh/AttendX',
+    githubUrl: null,
     demoUrl: null,
   },
   {
@@ -112,36 +87,50 @@ export const projects = [
     name: 'PackageHub',
     subtitle: 'Travel Destination Finder',
     description:
-      'Django web application for browsing and finding travel destinations, with Django ORM models and records managed through Django Admin.',
+      'Django web application where agencies manage travel packages and users search, book and review them.',
     features: [
-      'Developed a Django web application that lets users browse and find travel destinations, with frontend pages built in HTML and CSS.',
-      'Created Django models using the Django ORM and managed destination records through the Django Admin interface.',
+      'Built role-based access, booking cost calculation and a rating system.',
+      'Designed relational models with the Django ORM and managed records through the Django Admin.',
     ],
     tech: ['Python', 'Django', 'SQLite', 'HTML', 'CSS', 'Bootstrap'],
-    githubUrl: 'https://github.com/hafeez12kh/packageHub-django',
+    githubUrl: null,
+    demoUrl: null,
+  },
+  {
+    id: 'portfolio',
+    name: 'This Portfolio',
+    subtitle: 'React Website',
+    description:
+      'The site you are looking at: a responsive single-page React application, deployed on Vercel.',
+    features: [
+      'Built from 13 React components, with all content kept in a single data file.',
+      'Styled with Tailwind CSS using shared design tokens for colour, type and spacing.',
+      'Supports keyboard navigation and reduced-motion settings.',
+    ],
+    tech: ['React', 'JavaScript', 'Tailwind CSS', 'Vite'],
+    githubUrl: 'https://github.com/hafeez12kh/Protfolio',
     demoUrl: null,
   },
 ]
 
 export const experience = [
   {
+    id: 'accetraa',
+    company: 'Accetraa Technologies Pvt Ltd',
+    role: 'Python Full-Stack Development Intern (Remote)',
+    period: 'Dec 2026 – Present',
+    description:
+      'Hired to build backend features in Python (Django) and front-end web pages for a live mobile and web platform, including creating, testing and maintaining APIs.',
+    tech: ['Python', 'Django', 'PostgreSQL', 'MySQL'],
+  },
+  {
     id: 'iqraamark',
     company: 'Iqraamark Pvt. Ltd.',
-    role: 'Backend Developer (Live Industry Project)',
+    role: 'Backend Developer Intern (Live Industry Project)',
     period: 'May 2026 – Aug 2026',
     description:
-      'Built IqraaMart REST APIs with Django, DRF and PostgreSQL; JWT auth; Razorpay payments; used Docker, Redis and Git.',
-    tech: [
-      'Python',
-      'Django',
-      'Django REST Framework',
-      'PostgreSQL',
-      'JWT',
-      'Razorpay',
-      'Docker',
-      'Redis',
-      'Git',
-    ],
+      'Developed 13 REST API endpoints for an e-commerce application, covering JWT authentication, users, products and addresses, and wrote 68 automated tests with pytest.',
+    tech: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'pytest', 'Docker', 'Git'],
     credential: {
       label: 'Certificate of Live Project Experience',
       issuer: 'Iqraamark Pvt. Ltd.',
@@ -154,7 +143,7 @@ export const experience = [
     company: 'Cognifyz Technologies',
     role: 'Web Development Intern',
     period: 'Feb 2026 – Mar 2026',
-    description: 'Developed and styled web pages with HTML5 and CSS3.',
+    description: 'Developed and styled responsive web pages with HTML5 and CSS3.',
     tech: ['HTML5', 'CSS3'],
   },
   {
@@ -163,7 +152,7 @@ export const experience = [
     role: 'Python Intern',
     period: 'Dec 2023 – Jan 2024',
     description:
-      'Django backend modules with MySQL, Git branching, pull requests, code reviews, debugging and unit testing.',
+      'Developed Django backend modules with MySQL; used Git branching, pull requests and code reviews, and assisted with debugging and unit testing.',
     tech: ['Python', 'Django', 'MySQL', 'Git'],
   },
 ]
@@ -197,8 +186,8 @@ export const heroSnapshot = {
   endpoint: 'GET /developer/hafeez-kh',
   status: 200,
   payload: {
-    role: 'Software Developer',
-    stack: ['Django', 'DRF', 'PostgreSQL', 'Docker', 'Redis'],
+    role: 'Python Full-Stack Developer',
+    stack: ['Python', 'Django', 'DRF', 'PostgreSQL', 'React'],
     focus: ['REST APIs', 'Authentication', 'Database design'],
     status: 'available',
   },

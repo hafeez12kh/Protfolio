@@ -1,6 +1,6 @@
 # Hafeez KH — Portfolio
 
-A light-themed, responsive personal portfolio for Hafeez KH — Software Developer | Python & Django, built with React, Vite, and Tailwind CSS.
+A light-themed, responsive personal portfolio for Hafeez KH — Python Full-Stack Developer | Django & REST APIs, built with React, Vite, and Tailwind CSS.
 
 ## Project structure
 
@@ -22,8 +22,6 @@ portfolio/
     ├── index.css
     ├── data/
     │   └── portfolioData.js      # All content lives here — edit this file to update text
-    ├── hooks/
-    │   └── useReveal.js          # Scroll-triggered fade-in
     └── components/
         ├── Container.jsx
         ├── SectionHeading.jsx
@@ -64,17 +62,12 @@ npm run preview   # preview the production build locally
 
 ## Configuration & Setup
 
-### 1. Contact Form (Formspree)
-The contact form in `Contact.jsx` is connected to [Formspree](https://formspree.io) using Vite environment variables:
-1. Create a form endpoint on [Formspree](https://formspree.io).
-2. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-3. Add your Formspree endpoint in `.env`:
-   ```env
-   VITE_FORMSPREE_URL=https://formspree.io/f/your_form_id
-   ```
+### 1. Contact form
+The form works with no setup: it opens the visitor's email app with the message filled in, and offers Gmail and a copy-address button as backups.
+
+To receive messages directly instead, create a form on [Formspree](https://formspree.io) and add its URL as `VITE_FORMSPREE_URL`:
+- **On Vercel:** Project → Settings → Environment Variables, then redeploy.
+- **Locally:** copy `.env.example` to `.env` and add the URL there.
 
 ### 2. Resume PDF
 Place your resume PDF named `Hafeez_KH_Resume.pdf` inside the `public/` directory. The "Download Resume" buttons across the Navbar, Hero, and Footer are wired to `/Hafeez_KH_Resume.pdf`.
@@ -86,11 +79,9 @@ All links are configured directly in `src/data/portfolioData.js`:
 - Email: [hafeez12kh@gmail.com](mailto:hafeez12kh@gmail.com)
 - Project Repositories:
   - IqraaMart: [https://github.com/hafeez12kh/iqraamart-ecommerce-backend](https://github.com/hafeez12kh/iqraamart-ecommerce-backend)
-  - AttendX: [https://github.com/hafeez12kh/AttendX](https://github.com/hafeez12kh/AttendX)
-  - PackageHub: [https://github.com/hafeez12kh/packageHub-django](https://github.com/hafeez12kh/packageHub-django)
 
 ## Notes
 
-- All content reflects the resume of Hafeez KH (Software Developer | Python & Django).
+- All content reflects the resume of Hafeez KH (Python Full-Stack Developer | Django & REST APIs).
 - Colors, type, and spacing are defined as design tokens in `tailwind.config.js`.
 - Animations respect `prefers-reduced-motion`.

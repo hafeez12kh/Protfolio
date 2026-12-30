@@ -3,7 +3,6 @@ import Container from './Container'
 import { profile } from '../data/portfolioData'
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
@@ -44,17 +43,17 @@ export default function Navbar() {
       <Container className="flex items-center justify-between h-16 px-6 sm:px-8 lg:px-10">
         <a
           href="#hero"
-          className="font-display font-extrabold text-lg tracking-tight text-ink hover:text-accent transition-colors"
+          className="font-display font-extrabold text-lg tracking-tight whitespace-nowrap text-ink hover:text-accent transition-colors"
         >
           {profile.name}
         </a>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink-soft hover:text-accent transition-colors"
+              className="text-sm font-medium whitespace-nowrap text-ink-soft hover:text-accent transition-colors"
             >
               {link.label}
             </a>
@@ -63,17 +62,17 @@ export default function Navbar() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-ink-soft hover:text-accent transition-colors"
+            className="text-sm font-medium whitespace-nowrap text-ink-soft hover:text-accent transition-colors"
           >
             GitHub ↗
           </a>
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href={profile.resumeUrl}
             download
-            className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-paper-raised px-3.5 py-2 text-sm font-semibold text-ink shadow-card transition-all hover:border-accent hover:text-accent hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-paper-raised px-3.5 py-2 text-sm font-semibold text-ink shadow-card transition-all hover:border-accent hover:text-accent hover:-translate-y-0.5"
           >
             Download Resume
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -88,7 +87,7 @@ export default function Navbar() {
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1 rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-paper-raised shadow-card transition-all hover:bg-accent-dark hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-paper-raised shadow-card transition-all hover:bg-accent-dark hover:-translate-y-0.5"
           >
             Let&rsquo;s talk ↗
           </a>
@@ -96,7 +95,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-line-strong text-ink"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-line-strong text-ink"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -127,7 +126,7 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="md:hidden border-t border-line bg-paper-raised px-6 py-6 flex flex-col gap-1"
+          className="lg:hidden border-t border-line bg-paper-raised px-6 py-6 flex flex-col gap-1"
         >
           {NAV_LINKS.map((link) => (
             <a

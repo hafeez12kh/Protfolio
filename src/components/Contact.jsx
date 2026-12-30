@@ -29,10 +29,25 @@ const CONTACT_LINKS = [
 
 const initialForm = { name: '', email: '', message: '' }
 
+// With a Formspree endpoint the form sends directly. Without one it opens the
+// visitor's own email app with the message filled in, so it always works.
+const FORM_ENDPOINT = import.meta.env.VITE_FORMSPREE_URL
+
+function buildEmail({ name, email, message }) {
+  const subject = encodeURIComponent(`Portfolio message from ${name}`)
+  // Email apps expect CRLF line breaks in mailto links.
+  const body = encodeURIComponent(`${message}\n\n${name}\n${email}`.replace(/\r?\n/g, '\r\n'))
+  return {
+    mailto: `mailto:${profile.email}?subject=${subject}&body=${body}`,
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${subject}&body=${body}`,
+  }
+}
+
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
-  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [status, setStatus] = useState('idle') // idle | sending | sent | drafted | error
   const [errorMessage, setErrorMessage] = useState('')
+  const [copied, setCopied] = useState(false)
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -42,12 +57,9 @@ export default function Contact() {
   const handleSubmit = async (event) => {
     event.preventDefault()
 
-    const endpoint = import.meta.env.VITE_FORMSPREE_URL
-    if (!endpoint) {
-      setStatus('error')
-      setErrorMessage(
-        `Contact form endpoint is not configured. Please set VITE_FORMSPREE_URL or reach out directly at ${profile.email}.`
-      )
+    if (!FORM_ENDPOINT) {
+      window.location.href = buildEmail(form).mailto
+      setStatus('drafted')
       return
     }
 
@@ -55,7 +67,7 @@ export default function Contact() {
     setErrorMessage('')
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -83,6 +95,16 @@ export default function Contact() {
       setErrorMessage(
         err.message || `Something went wrong. You can also email me directly at ${profile.email}.`
       )
+    }
+  }
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
     }
   }
 
@@ -119,7 +141,6 @@ export default function Contact() {
             <form
               onSubmit={handleSubmit}
               className="rounded-xl border border-line bg-paper-raised p-6 sm:p-7 shadow-card"
-              noValidate
             >
               <div className="grid gap-5">
                 <div className="flex flex-col gap-1.5">
@@ -195,9 +216,35 @@ export default function Contact() {
                   {status === 'error' &&
                     (errorMessage ||
                       `Something went wrong. You can also email me directly at ${profile.email}.`)}
-                  {status === 'idle' && 'Delivered straight to my inbox via Formspree.'}
+                  {status === 'idle' &&
+                    (FORM_ENDPOINT
+                      ? 'Delivered straight to my inbox.'
+                      : 'Opens your email app with this message ready to send.')}
+                  {status === 'drafted' &&
+                    'Your email app should be open with the message ready. Press send there to finish.'}
                   {status === 'sending' && 'Sending your message…'}
                 </p>
+
+                {status === 'drafted' && (
+                  <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm">
+                    <span className="text-ink-muted">Nothing opened?</span>
+                    <a
+                      href={buildEmail(form).gmail}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                    >
+                      Use Gmail
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                    >
+                      {copied ? 'Copied' : 'Copy my email address'}
+                    </button>
+                  </div>
+                )}
               </div>
             </form>
           </Reveal>
