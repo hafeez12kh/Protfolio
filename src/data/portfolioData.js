@@ -79,8 +79,8 @@ export const projects = [
       'Designed MySQL models with SQLAlchemy and added CSV import for bulk student data.',
     ],
     tech: ['Python', 'Flask', 'MySQL', 'SQLAlchemy', 'HTML', 'CSS'],
-    githubUrl: null,
-    demoUrl: null,
+    githubUrl: 'https://github.com/hafeez12kh/AttendX',
+    demoUrl: 'https://attendx-uqa9.onrender.com/',
   },
   {
     id: 'packagehub',
